@@ -189,8 +189,8 @@ files-cdn.x.ai
 # Source: https://cursor.com/docs/enterprise/network-configuration
 marketplace.cursorapi.com
 cursor-cdn.com
-# Cursor VM pod host; exact host only.
-40fde10c738ba7612deb-pod-4eqltkgrojhwfp7lux3tcme7qy-1340.us10.cursorvm.com
+# Cursor VM hosts; suffix covers cursorvm.com and its subdomains.
++.cursorvm.com
 +.notion.ai
 +.huggingface.co
 +.hf.co
