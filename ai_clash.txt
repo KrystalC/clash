@@ -1,0 +1,424 @@
+# ===================================================
+# AI Services & Selected Supporting Sites
+# Scope for additions: AI products, model APIs, and required sign-in or verification services.
+# Use exact hosts for delivery of AI-generated images, videos, and files.
+# Shared hosts can carry mixed content; domain rules cannot filter URL paths.
+# Routing policy and priority are set by the importing Surge profile.
+# Reviewed: 2026-09-24
+# Domain coverage cross-checked against Sukka's AIGC list (2026-11-30).
+# Source: https://ruleset.skk.moe/List/non_ip/ai.conf
+# Upstream AGPL-3.0: https://github.com/SukkaW/Surge/blob/master/LICENSE
+# ===================================================
+
+# Clash domain rule-set, text format.
+# +.host matches that host and all of its subdomains (Surge DOMAIN-SUFFIX).
+# A bare host matches that host only (Surge DOMAIN).
+# Load with rule-providers: behavior: domain, format: text.
+
+# --- 01. Shared Security, Verification & Auth ---
+# Shared services also serve non-AI websites; keep new additions host-specific.
+# Source: https://help.openai.com/en/articles/9247338
+challenges.cloudflare.com
++.arkoselabs.com
++.auth0.com
++.identrust.com
++.sentry.io
++.stripe.com
++.statsig.com
++.featuregates.org
++.intercom.io
+js.intercomcdn.com
+cdn.workos.com
++.launchdarkly.com
++.recaptcha.net
+# hCaptcha verification uses rotating subdomains shared across sites.
++.hcaptcha.com
+# Apple Private Access Token attestation (shared across apps).
+# https://www.hcaptcha.com/blog/announcing-support-for-private-access-tokens
+attester.gateway.icloud.com
+attester.gateway.fe2.apple-dns.net
+# Persona hosted identity checks and assets, when requested by Claude.
+# https://support.claude.com/en/articles/14328960
+# https://docs.withpersona.com/hosted-flow
+inquiry.withpersona.com
+cdn.withpersona.com
+# Yoti hosted age checks, when requested by Claude.
+# https://support.claude.com/en/articles/15171100
+# https://developers.yoti.com/age-verification/launch-the-user-view
+age.yoti.com
+
+# --- 02. Google AI & Accounts ---
+# > AI Platforms
++.gemini.google.com
++.bard.google.com
++.aistudio.google.com
++.makersuite.google.com
++.deepmind.com
++.deepmind.google
++.notebooklm.google.com
++.generativeai.google
+ai.google.dev
++.gemini.google
+g.ai
++.notebooklm.google
+jules.google.com
+antigravity.google
+antigravity-unleash.goog
+# > AI APIs & Backend
++.generativelanguage.googleapis.com
++.proactivebackend-pa.googleapis.com
++.geller-pa.googleapis.com
+# Gemini app backend.
+# Source: https://github.com/v2fly/domain-list-community/blob/master/data/google-deepmind
+robinfrontend-pa.googleapis.com
+# > Google AI coding services
+aida.googleapis.com
+aicode.googleapis.com
+cloudcode-pa.googleapis.com
+daily-cloudcode-pa.googleapis.com
+daily-cloudcode-pa.sandbox.googleapis.com
+# > Image and video generation (Google Flow and Labs)
+# Google Flow video creation workspace.
+# https://flow.google.com/
+flow.google.com
+# Google Labs visual generation backend.
+aisandbox-pa.googleapis.com
+# > Shared Google web clients
++.clients6.google.com
++.client-channel.google.com
++.apis.google.com
+# > File Uploads for Multimodal AI (Images/PDFs)
++.content-storage-upload.googleapis.com
+# > Account Auth & Identity (Seamless Login)
++.accounts.google.com
++.accounts.youtube.com
++.myaccount.google.com
++.ogs.google.com
++.oauth2.googleapis.com
++.id.google.com
++.profile.google.com
+# > Google sign-in continuation to Gemini
+# Surge requires access to the full HTTPS URL for this rule to match.
+# Clash domain rule-set has no URL-REGEX. The Surge rule below is kept as a comment.
+# URL-REGEX,^https://www\.google\.com/[^?#]*\?(?:[^#]*&)?continue=https://gemini\.google\.com(?:[/?&#]|$)
+# > Shared Google static assets (not exclusive to AI)
++.gstatic.com
+# > AI Helpers (Translate/Lens)
++.translate.google.com
++.translate.googleapis.com
++.lens.google.com
++.assistant.google.com
+
+# --- 03. OpenAI (ChatGPT) ---
++.chatgpt.com
+chat.com
++.openai.com
++.oaistatic.com
++.oaiusercontent.com
++.oaistatsig.com
++.ai.com
++.openaiapi-site.azureedge.net
++.openaicom.imgix.net
++.chatgpt.livekit.cloud
++.host.livekit.cloud
++.turn.livekit.cloud
+# Compatibility keyword rules retained pending separate narrowing.
+# Clash domain rule-set has no DOMAIN-KEYWORD. The Surge rules below are kept as comments.
+# DOMAIN-KEYWORD,openai
+# DOMAIN-KEYWORD,chatgpt
+
+# --- 04. Anthropic (Claude) ---
++.anthropic.com
++.claude.ai
+clau.de
++.anthropicusercontent.com
+# Explicit login and browser-bridge hosts; broad user-content hosts not added.
+# Source: https://code.claude.com/docs/en/network-config
+claude.com
+platform.claude.com
+bridge.claudeusercontent.com
+# Clash domain rule-set has no DOMAIN-KEYWORD. The Surge rules below are kept as comments.
+# DOMAIN-KEYWORD,claude
+# DOMAIN-KEYWORD,anthropic
+
+# --- 05. Microsoft & GitHub Copilot ---
++.copilot.microsoft.com
++.bing.com
++.bingapis.com
++.chat.msn.com
++.githubcopilot.com
++.cocopilot.org
++.copilot-proxy.githubusercontent.com
++.copilot.githubusercontent.com
+api.github.com
+# Code-reference checks and client configuration; not video delivery.
+# Source: https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
+origin-tracker.githubusercontent.com
+default.exp-tas.com
+# > Microsoft Designer image creation
++.designer.microsoft.com
+
+# --- 06. xAI, Perplexity, DeepSeek & Others ---
+# > xAI products, accounts, and APIs
+x.ai
+www.x.ai
+grok.x.ai
++.api.x.ai
+console.x.ai
+accounts.x.ai
+docs.x.ai
++.grok.com
++.grokipedia.com
+# > Grok image and video results and Files API public links
+# The Files CDN also serves public links to uploaded files.
+# Source: https://docs.x.ai/developers/model-capabilities/imagine/files/outputs
+imgen.x.ai
+vidgen.x.ai
+files-cdn.x.ai
+
+# > Other AI services
++.perplexity.ai
++.pplx.ai
++.poe.com
++.poecdn.net
++.quora.com
++.deepseek.com
++.cursor.com
++.cursor.sh
+# Extension marketplace and software assets; not video delivery.
+# Source: https://cursor.com/docs/enterprise/network-configuration
+marketplace.cursorapi.com
+cursor-cdn.com
++.notion.ai
++.huggingface.co
++.hf.co
++.suno.ai
++.udio.com
++.elevenlabs.io
+
+# --- 07. Dedicated Image & Video Platforms ---
+# > Platforms and generation APIs
++.midjourney.com
++.midjourney.io
++.stability.ai
++.runwayml.com
++.civitai.com
+openart.ai
+mcp.openart.ai
+
+# Luma workspaces and Dream Machine API.
+# https://docs.lumalabs.ai/reference/creategeneration
+app.lumalabs.ai
+dream-machine.lumalabs.ai
+api.lumalabs.ai
+# Pika Video Studio, sign-in, and video generation API.
+# https://dev.pika.art/models/pika/pika-h3-flex/text-to-video
+pika.art
+creation.pika.art
+create.pika.art
+api.dev.pika.art
+# Vidu video workspace and API.
+# https://platform.vidu.com/docs/text-to-video
+www.vidu.com
+api.vidu.com
+# PixVerse video workspace and generation API.
+# https://docs.platform.pixverse.ai/start-here-2394989m0
+app.pixverse.ai
+app-api.pixverse.ai
+
+# --- 08. Meta AI & Muse ---
+# > Product websites and app links
+# Sources: https://ai.meta.com/muse/
+#          https://www.meta.com/help/subscriptions/1021145227643680/
++.muse.ai
+ai.meta.com
+# Muse supplemental terms host; this alone does not establish an app API endpoint.
+agent.meta.ai
+# Community Muse list also treats this as a first-party Muse host.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+hatch.ecto1.ai
+# > Meta AI workspace and visual creation
+# Community list uses the suffix so other meta.ai subdomains are included.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
++.meta.ai
+# > Muse Secure VM transport observed in Surge capture (2026-09-24)
+# WebSocket /v1/noise from muse.ai; observed host, not a published IP allowlist.
+hatch.metaaivm.com
+# Community list covers other metaaivm.com hosts with the suffix.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
++.metaaivm.com
+# > Muse node and VM gateways
+# Community Muse list, 2026-10-08.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+node.hatch.one
++.customer.prod.willow606.com
+# > Muse Edge API and Graph, observed in Surge capture of com.facebook.aura (2026-12-09)
+# Official Muse gadget SDK lists hatch-api.meta.ai as an API base
+# (api.muse.ai is already covered by DOMAIN-SUFFIX,muse.ai).
+hatch-api.meta.ai
+graph.meta.ai
+# Facebook-hosted Graph and web hosts from the same app capture.
+# Exact DOMAIN,facebook.com / DOMAIN,www.facebook.com do not match these subdomains.
+graph.facebook.com
+b-www.facebook.com
+# GraphQL backends recovered from the Muse Android app (com.facebook.aura).
+# Source: https://techdevnotes.com/apps/android/muse-from-meta/com.facebook.aura/tech-stack
+b-graph.facebook.com
+genai-graph.facebook.com
+graph-www.facebook.com
+payments-graph.facebook.com
+# User attachments and generated files. The apex has no address record; subdomains such as www resolve.
+# Source: https://github.com/v2fly/domain-list-community/blob/master/data/meta-ai
++.metaaiusercontent.com
+# > Model API and developer portal
+# Source: https://dev.meta.ai/resources/blog/build-with-muse-spark
+api.meta.ai
+dev.meta.ai
+developer.meta.com
+# > Meta account and Accounts Center
+# Meta login and account management; these hosts are shared across Meta products.
+# Sources: https://www.meta.com/help/artificial-intelligence/639558911929531/
+#          https://www.meta.com/help/accounts-center/
+auth.meta.com
+accountscenter.meta.com
+accountscenter.facebook.com
+accountscenter.instagram.com
+# Additional account and graph hosts from the community Muse list.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+od.auth.meta.com
+accounts.meta.com
+my-od.accountscenter.meta.com
+api.accounts.meta.com
+graph.meta.com
+od.graph.meta.com
+meta.graph.meta.com
+ar.graph.meta.com
+ar-genai.graph.meta.com
+payments-graph.graph.meta.com
+gateway-edge.meta.com
+help.meta.com
+# > Facebook and Instagram sign-in
+# Muse supports creating a Meta account with either identity.
+# These hosts serve whole social sites; domain rules cannot isolate login URL paths.
+# Source: https://www.meta.com/help/subscriptions/1021145227643680/
+facebook.com
+www.facebook.com
+m.facebook.com
+instagram.com
+www.instagram.com
+# Additional Facebook-hosted login, graph, and gateway hosts from the community Muse list.
+# Exact hosts only; this does not add DOMAIN-SUFFIX,facebook.com.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+secure.facebook.com
+api.facebook.com
+b-api.facebook.com
+gateway.facebook.com
+gateway-fallback.facebook.com
+connect.facebook.net
+# > Muse realtime voice and WebRTC
+# Community Muse list, 2026-10-08.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+genai-hatch-realtime.facebook.com
+genai-kepler-realtime.facebook.com
+genai-waveform-realtime.facebook.com
+meta-ai-realtime.facebook.com
+wearable-ai-realtime.facebook.com
+mo-realtime.facebook.com
+shortwave.facebook.com
+edge-stun.facebook.com
+# > Muse privacy relays
+# Community Muse list, 2026-10-08.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+meta-ohttp-relay-prod.fastly-edge.com
+meta-ohttp-relay-dev.fastly-edge.com
+meta-ohttp-config-prod.fastly-edge.com
+meta.privacy-gateway.cloudflare.com
+meta.hpke-keys.privacy-gateway.cloudflare.com
+# > Shared static assets
+# Used across Meta services, including account/help pages; not Muse-exclusive.
+static.xx.fbcdn.net
+# Community list includes the fbcdn.net and fbsbx.com suffixes because Muse media uses variable hostnames.
+# These CDNs are shared with other Meta apps.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
++.fbcdn.net
++.fbsbx.com
+# > Optional Muse UI integrations
+# Maps and other client integrations from the community Muse list.
+# stripe.com and link.com are already listed in sections 01 and 10, so they are not repeated here.
+# Source: https://gist.github.com/Yoyyyyp/507636d30348f3462f24d8ae864e06b5
+api.mapbox.com
+api.maptiler.com
+www.openstreetmap.org
+www.multimango.com
+# No Muse-specific stable IP ranges confirmed; add IP rules only with attribution evidence.
+
+# --- 09. Apple Intelligence ---
++.apple-relay.apple.com
++.apple-relay.fastly-edge.com
++.apple-relay.cloudflare.com
++.guzzoni.apple.com
++.guzzoni.smoot.apple.com
+
+# --- 10. Additional AI Services & Supporting Sites ---
++.link.com
+www.numberbarn.com
++.typesafe.ai
+# > AI applications and gateways
++.dify.ai
++.groq.com
+openrouter.ai
+gateway.ai.cloudflare.com
+# > Coding assistants and cloud services
+api.jetbrains.ai
+cloud.zed.dev
++.opencode.ai
+server.codeium.com
+server.self-serve.windsurf.com
+
+# AWS (Amazon Quick): Desktop backend for inference, streaming, and search.
+# Clash domain rule-set rejects a wildcard inside a label (qbs-cell*). The Surge rule below is kept as a comment.
+# DOMAIN-WILDCARD,qbs-cell*.dp.appintegrations.us-east-1.prod.plato.ai.aws.dev
+# AWS: Shared regional OIDC authentication endpoint.
+oidc.us-east-1.amazonaws.com
+
+# > Adobe
+# Adobe Firefly video workspace.
+# https://firefly.adobe.com/generate/video
+firefly.adobe.com
+
+# > Jasper
++.jasper.ai
+# Clipdrop image tools and API.
+# https://clipdrop.co/apis
++.clipdrop.co
+
+# > Kuaishou
+# Kling AI web studio and current international API.
+# https://kling.ai/document-api/apiReference/commonInfo
+kling.ai
+app.klingai.com
+api-singapore.klingai.com
+
+# > MiniMax
+# Hailuo AI workspace and MiniMax video generation API.
+# https://platform.minimax.io/docs/api-reference/video-generation-v2-create
+hailuoai.video
+api.minimax.io
+
+# > Midjourney access via Discord
++.discord.com
++.discordapp.com
+
+# --- 11. Legacy IP Compatibility ---
+# Exact IP ranges retained; this is not the current complete ChatGPT Voice list.
+# no-resolve avoids triggering DNS lookups; it does not narrow IP/ASN scope.
+# The cloud-provider-wide AS20473 (Vultr) rule has been removed.
+# Clash domain rule-set cannot hold IP-CIDR or IP-ASN. The Surge rules below are kept as comments.
+# IP-CIDR,24.199.123.28/32,no-resolve
+# IP-CIDR,64.23.132.171/32,no-resolve
+# IP-CIDR,23.102.140.112/32,no-resolve
+# IP-CIDR,23.98.142.176/28,no-resolve
+# IP-CIDR,135.234.64.0/24,no-resolve
+# IP-ASN,399358,no-resolve
+# IP-CIDR,160.79.104.0/21,no-resolve
+# IP-CIDR,65.154.224.0/24,no-resolve
