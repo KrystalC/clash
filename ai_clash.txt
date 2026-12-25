@@ -141,6 +141,25 @@ bridge.claudeusercontent.com
 # DOMAIN-KEYWORD,claude
 # DOMAIN-KEYWORD,anthropic
 
+# Additional Claude / Anthropic ecosystem domains (2026-12 Claude anti-ban routing list).
++.claudeusercontent.com
++.claude.app
++.claude.dev
++.claude.site
++.claude.new
++.claudeacademy.com
++.claudepages.dev
++.claudestudio.com
++.chatbotclaude.com
++.ant.dev
++.antspace.dev
++.anthropic.team
++.claudemcpcontent.com
++.claudemcpclient.com
++.anthropic-com.ghost.io
++.anthropic.com.cdn.cloudflare.net
++.servd-anthropic-website.b-cdn.net
+
 # --- 05. Microsoft & GitHub Copilot ---
 +.copilot.microsoft.com
 +.bing.com
@@ -424,3 +443,21 @@ api.minimax.io
 # IP-ASN,399358,no-resolve
 # IP-CIDR,160.79.104.0/21,no-resolve
 # IP-CIDR,65.154.224.0/24,no-resolve
+
+# --- 12. Claude Risk-Control, Payment & KYC Related ---
+# Third-party support, payment, monitoring, anti-fraud, captcha, KYC and analytics hosts
+# from the 2026-12 Claude anti-ban routing list. Several are shared with non-Claude sites.
+# > Third-party support, payment, monitoring & anti-fraud
++.intercomcdn.com
++.intercomassets.com
++.intercom-messenger.com
++.us5.datadoghq.com
++.browser-intake-us5-datadoghq.com
++.siftscience.com
++.fcmtoken.googleapis.com
+# > High-sensitivity captcha / KYC / analytics
++.withpersona.com
++.yoti.com
++.statsigapi.net
++.usefathom.com
+# Related IP ranges are not included: a Clash domain rule-set cannot hold IP-CIDR rules.
